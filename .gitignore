@@ -14,3 +14,6 @@
 compile_commands.json
 .clangd/
 .cache/
+
+# Auto-generated autocorrect data
+autocorrect_data.h

@@ -1,0 +1,56 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "compile, flash, reload keymap",
+            "type": "shell",
+            "command": "\"$(wslpath \"$(wslvar PROGRAMFILES)\\PowerShell\\7\\pwsh.exe\")\"",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "users/ririshi/compile-and-load-keymap.ps1"
+            ],
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "build compile_commands.json",
+            "type": "shell",
+            "command": "qmk compile --compiledb",
+            "hide": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "refresh clangd",
+            "dependsOn": "build compile_commands.json",
+            "command": "${command:clangd.restart}",
+            "problemMatcher": []
+        },
+        {
+            "label": "save keymap",
+            "type": "shell",
+            "command": "\"$(wslpath \"$(wslvar PROGRAMFILES)\\PowerShell\\7\\pwsh.exe\")\"",
+            "args": [
+                "-Command",
+                "vitaly save -f users/ririshi/keymap.vil"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "load keymap",
+            "type": "shell",
+            "command": "\"$(wslpath \"$(wslvar PROGRAMFILES)\\PowerShell\\7\\pwsh.exe\")\"",
+            "args": [
+                "-Command",
+                "vitaly load -f users/ririshi/keymap.vil"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
